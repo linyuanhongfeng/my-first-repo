@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cf-translate"
+version = "2.0.0"
+description = "CrashFever 专项翻译与术语提炼工作台（纯 MCP）"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "mcp>=2.3.0",
+  "sudachipy",
+  "sudachidict-core",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+cf-translate-mcp = "cf_translate.mcp_translate:main"
+cf-extract-mcp = "cf_translate.mcp_extract:main"
+cf-ui = "cf_translate.ui_server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cf_translate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
